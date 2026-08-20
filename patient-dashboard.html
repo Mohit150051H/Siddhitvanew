@@ -1,0 +1,855 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>My Dashboard — Siddhitva Physiotherapy Clinic</title>
+  <meta name="description"
+    content="Patient dashboard — view appointments, book new sessions, manage your profile, and track billing." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Outfit:wght@400;500;600;700;800&display=swap"
+    rel="stylesheet" />
+  <link rel="stylesheet" href="patient-dashboard.css" />
+</head>
+
+<body class="patient-body">
+
+  <!-- ===== TOPBAR ===== -->
+  <header class="patient-topbar" id="patient-topbar">
+    <div class="container">
+      <a href="index.html" class="patient-logo">
+        <img src="siddhitva logo.png" alt="Siddhitva Logo" style="height: 36px; width: auto; object-fit: contain;">
+        <span>Siddhitva</span>
+      </a>
+      <nav class="patient-nav" id="patient-nav">
+        <a href="#" class="patient-nav-link active" data-tab="appointments" id="tab-appointments">
+          <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5"
+            stroke="currentColor" width="18" height="18">
+            <path stroke-linecap="round" stroke-linejoin="round"
+              d="M6.75 3v2.25M17.25 3v2.25M3 18.75V7.5a2.25 2.25 0 0 1 2.25-2.25h13.5A2.25 2.25 0 0 1 21 7.5v11.25m-18 0A2.25 2.25 0 0 0 5.25 21h13.5A2.25 2.25 0 0 0 21 18.75m-18 0v-7.5A2.25 2.25 0 0 1 5.25 9h13.5A2.25 2.25 0 0 1 21 11.25v7.5" />
+          </svg>
+          Appointments
+        </a>
+        <a href="#" class="patient-nav-link" data-tab="book" id="tab-book">
+          <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5"
+            stroke="currentColor" width="18" height="18">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M12 4.5v15m7.5-7.5h-15" />
+          </svg>
+          Book New
+        </a>
+        <a href="#" class="patient-nav-link" data-tab="progress" id="tab-progress">
+          <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" width="18" height="18">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M3.75 3v11.25A2.25 2.25 0 0 0 6 16.5h2.25M3.75 3h-1.5m1.5 0h16.5m0 0h1.5m-1.5 0v11.25A2.25 2.25 0 0 1 18 16.5h-2.25m-7.5 0h7.5m-7.5 0-1 3m8.5-3 1 3m0 0 .5 1.5m-.5-1.5h-9.5m0 0-.5 1.5M9 11.25v1.5M12 9v3.75m3-6v6" />
+          </svg>
+          My Progress
+        </a>
+        <a href="#" class="patient-nav-link" data-tab="profile" id="tab-profile">
+          <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5"
+            stroke="currentColor" width="18" height="18">
+            <path stroke-linecap="round" stroke-linejoin="round"
+              d="M15.75 6a3.75 3.75 0 1 1-7.5 0 3.75 3.75 0 0 1 7.5 0ZM4.501 20.118a7.5 7.5 0 0 1 14.998 0A17.933 17.933 0 0 1 12 21.75c-2.676 0-5.216-.584-7.499-1.632Z" />
+          </svg>
+          Profile
+        </a>
+        <a href="#" class="patient-nav-link" data-tab="billing" id="tab-billing">
+          <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5"
+            stroke="currentColor" width="18" height="18">
+            <path stroke-linecap="round" stroke-linejoin="round"
+              d="M2.25 18.75a60.07 60.07 0 0 1 15.797 2.101c.727.198 1.453-.342 1.453-1.096V18.75M3.75 4.5v.75A.75.75 0 0 1 3 6h-.75m0 0v-.375c0-.621.504-1.125 1.125-1.125H20.25M2.25 6v9m18-10.5v.75c0 .414.336.75.75.75h.75m-1.5-1.5h.375c.621 0 1.125.504 1.125 1.125v9.75c0 .621-.504 1.125-1.125 1.125h-.375m1.5-1.5H21a.75.75 0 0 0-.75.75v.75m0 0H3.75m0 0h-.375a1.125 1.125 0 0 1-1.125-1.125V15m1.5 1.5v-.75A.75.75 0 0 0 3 15h-.75M15 10.5a3 3 0 1 1-6 0 3 3 0 0 1 6 0Zm3 0h.008v.008H18V10.5Zm-12 0h.008v.008H6V10.5Z" />
+          </svg>
+          Bills
+        </a>
+      </nav>
+      <div class="patient-topbar-right">
+        <span class="patient-greeting" id="patient-greeting">Hi, Patient</span>
+        <button class="btn-signout" id="btn-signout">Sign Out</button>
+      </div>
+    </div>
+  </header>
+
+  <!-- ===== MAIN ===== -->
+  <main class="patient-main">
+    <div class="container">
+
+      <!-- Welcome -->
+      <div class="patient-welcome" id="patient-welcome" style="display:none;">
+        <h1>Welcome back, <span id="patient-name">Patient</span> 👋</h1>
+        <p>Here's a summary of your appointments and health journey with Siddhitva.</p>
+      </div>
+
+      <!-- TAB: Progress -->
+      <section class="patient-tab" id="panel-progress">
+        <div class="patient-card">
+          <div class="patient-card-header" style="flex-direction: column; align-items:flex-start;">
+            <h2>My Progress Journey</h2>
+            <p style="color:var(--text-secondary); margin-top:5px;">Track your treatment sessions, view summaries, and download reports.</p>
+          </div>
+          
+          <!-- Progress Stats -->
+          <div style="display:flex; gap:15px; flex-wrap:wrap; margin:20px; padding:15px; background:#f8fafc; border-radius:8px; border:1px solid #e2e8f0;">
+            <div style="flex:1; min-width:120px; text-align:center;">
+              <h4 style="color:var(--text-secondary); font-size:12px; text-transform:uppercase; margin-bottom:5px;">Total Sessions</h4>
+              <p style="font-size:24px; font-weight:700; color:var(--accent);" id="stat-progress-completed">0</p>
+            </div>
+            <div style="flex:1; min-width:120px; text-align:center; border-left:1px solid #e2e8f0;">
+              <h4 style="color:var(--text-secondary); font-size:12px; text-transform:uppercase; margin-bottom:5px;">Remaining</h4>
+              <p style="font-size:24px; font-weight:700; color:var(--text-primary);" id="stat-progress-remaining">-</p>
+            </div>
+            <div style="flex:1; min-width:120px; text-align:center; border-left:1px solid #e2e8f0;">
+              <h4 style="color:var(--text-secondary); font-size:12px; text-transform:uppercase; margin-bottom:5px;">Avg Pain Reduction</h4>
+              <p style="font-size:24px; font-weight:700; color:#10b981;" id="stat-progress-pain">-</p>
+            </div>
+            <div style="flex:1; min-width:120px; text-align:center; border-left:1px solid #e2e8f0;">
+              <h4 style="color:var(--text-secondary); font-size:12px; text-transform:uppercase; margin-bottom:5px;">Improvement</h4>
+              <p style="font-size:24px; font-weight:700; color:#10b981;" id="stat-progress-improvement">-%</p>
+            </div>
+          </div>
+
+          <!-- Timeline -->
+          <div class="progress-timeline" id="progress-timeline" style="margin: 20px; border-left: 2px solid var(--accent); padding-left: 20px;">
+            <p>Loading your journey...</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- TAB: Appointments -->
+      <section class="patient-tab active" id="panel-appointments">
+        <div class="patient-card">
+          <div class="patient-card-header">
+            <h2>My Appointments</h2>
+          </div>
+          <div class="table-responsive">
+            <table class="patient-table">
+              <thead>
+                <tr>
+                  <th>Service</th>
+                  <th>Date</th>
+                  <th>Time</th>
+                  <th>Status</th>
+                  <th>Notes</th>
+                </tr>
+              </thead>
+              <tbody id="tbody-my-appts">
+                <tr>
+                  <td colspan="5" class="table-empty">Loading...</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <!-- TAB: Book New -->
+      <section class="patient-tab" id="panel-book">
+        <div class="patient-card">
+          <div class="patient-card-header">
+            <h2>Book New Appointment</h2>
+          </div>
+          <form class="book-form" id="book-form">
+            <div class="form-row-2">
+              <div class="form-group-p">
+                <label for="book-service">Service</label>
+                <select id="book-service" required>
+                  <option value="">Select a service...</option>
+                </select>
+              </div>
+              <div class="form-group-p">
+                <label for="book-date">Preferred Date</label>
+                <input type="date" id="book-date" required />
+              </div>
+            </div>
+            <div class="form-row-2">
+              <div class="form-group-p">
+                <label for="book-time">Preferred Time</label>
+                <select id="book-time">
+                  <option value="">Any time</option>
+                  <option value="09:00">9:00 AM</option>
+                  <option value="09:30">9:30 AM</option>
+                  <option value="10:00">10:00 AM</option>
+                  <option value="10:30">10:30 AM</option>
+                  <option value="11:00">11:00 AM</option>
+                  <option value="11:30">11:30 AM</option>
+                  <option value="12:00">12:00 PM</option>
+                  <option value="14:00">2:00 PM</option>
+                  <option value="14:30">2:30 PM</option>
+                  <option value="15:00">3:00 PM</option>
+                  <option value="15:30">3:30 PM</option>
+                  <option value="16:00">4:00 PM</option>
+                  <option value="16:30">4:30 PM</option>
+                  <option value="17:00">5:00 PM</option>
+                  <option value="17:30">5:30 PM</option>
+                  <option value="18:00">6:00 PM</option>
+                  <option value="18:30">6:30 PM</option>
+                  <option value="19:00">7:00 PM</option>
+                  <option value="19:30">7:30 PM</option>
+                </select>
+              </div>
+              <div class="form-group-p">
+                <label for="book-notes">Notes (optional)</label>
+                <input type="text" id="book-notes" placeholder="Describe your concern briefly..." />
+              </div>
+            </div>
+            <button type="submit" class="btn-book-appt" id="btn-book-appt">
+              <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5"
+                stroke="currentColor" width="18" height="18">
+                <path stroke-linecap="round" stroke-linejoin="round"
+                  d="M6.75 3v2.25M17.25 3v2.25M3 18.75V7.5a2.25 2.25 0 0 1 2.25-2.25h13.5A2.25 2.25 0 0 1 21 7.5v11.25m-18 0A2.25 2.25 0 0 0 5.25 21h13.5A2.25 2.25 0 0 0 21 18.75m-18 0v-7.5A2.25 2.25 0 0 1 5.25 9h13.5A2.25 2.25 0 0 1 21 11.25v7.5" />
+              </svg>
+              Book Appointment
+            </button>
+          </form>
+        </div>
+      </section>
+
+      <!-- TAB: Profile -->
+      <section class="patient-tab" id="panel-profile">
+        <div class="patient-card">
+          <div class="patient-card-header">
+            <h2>My Profile</h2>
+          </div>
+          <form class="profile-form" id="profile-form">
+            <div class="form-row-2">
+              <div class="form-group-p">
+                <label for="prof-name">Full Name</label>
+                <input type="text" id="prof-name" required />
+              </div>
+              <div class="form-group-p">
+                <label for="prof-email">Email</label>
+                <input type="email" id="prof-email" disabled />
+              </div>
+            </div>
+            <div class="form-row-2">
+              <div class="form-group-p">
+                <label for="prof-phone">Phone</label>
+                <input type="tel" id="prof-phone" placeholder="+91..." />
+              </div>
+              <div class="form-group-p">
+                <label for="prof-age">Age</label>
+                <input type="number" id="prof-age" min="1" max="120" />
+              </div>
+            </div>
+            <div class="form-row-2">
+              <div class="form-group-p">
+                <label for="prof-gender">Gender</label>
+                <select id="prof-gender">
+                  <option value="">Select...</option>
+                  <option value="male">Male</option>
+                  <option value="female">Female</option>
+                  <option value="other">Other</option>
+                </select>
+              </div>
+              <div class="form-group-p">
+                <label for="prof-address">Address</label>
+                <input type="text" id="prof-address" placeholder="Your address..." />
+              </div>
+            </div>
+            <button type="submit" class="btn-book-appt">
+              <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5"
+                stroke="currentColor" width="18" height="18">
+                <path stroke-linecap="round" stroke-linejoin="round"
+                  d="M9 12.75 11.25 15 15 9.75M21 12a9 9 0 1 1-18 0 9 9 0 0 1 18 0Z" />
+              </svg>
+              Save Changes
+            </button>
+          </form>
+        </div>
+      </section>
+
+      <!-- TAB: Billing -->
+      <section class="patient-tab" id="panel-billing">
+        <div class="patient-card">
+          <div class="patient-card-header">
+            <h2>My Bills</h2>
+          </div>
+          <div class="table-responsive">
+            <table class="patient-table">
+              <thead>
+                <tr>
+                  <th>Description</th>
+                  <th>Amount</th>
+                  <th>Date</th>
+                  <th>Method</th>
+                  <th>Status</th>
+                  <th>Actions</th>
+                </tr>
+              </thead>
+              <tbody id="tbody-my-bills">
+                <tr>
+                  <td colspan="5" class="table-empty">Loading...</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+    </div>
+  </main>
+
+  <!-- Toast -->
+  <div class="patient-toast" id="patient-toast">
+    <span id="patient-toast-msg"></span>
+  </div>
+
+  <!-- ===== INVOICE PRINT TEMPLATE (Hidden until print) ===== -->
+  <style>
+    @media screen {
+      .print-only { display: none !important; }
+    }
+    @media print {
+      body>*:not(.print-only) {
+        display: none !important;
+      }
+      .print-only {
+        display: block;
+      }
+
+      html,
+      body {
+        background: white;
+        margin: 0;
+        padding: 0;
+        font-size: 11pt;
+        color: #333;
+        display: block !important;
+        -webkit-print-color-adjust: exact;
+        print-color-adjust: exact;
+      }
+
+      body[data-print-mode="invoice"] #print-session-template {
+        display: none !important;
+      }
+      body[data-print-mode="session"] #print-template {
+        display: none !important;
+      }
+
+      .print-only {
+        display: block;
+      }
+
+      .invoice-container {
+        width: 100%;
+        max-width: 800px;
+        margin: 0 auto;
+        font-family: Arial, sans-serif;
+        padding: 20px;
+      }
+
+      .invoice-header {
+        display: flex;
+        justify-content: space-between;
+        margin-bottom: 15px;
+      }
+
+      .invoice-logo h1 {
+        color: #4CAF50;
+        font-size: 28pt;
+        margin: 0;
+        font-weight: bold;
+      }
+
+      .invoice-logo h2 {
+        color: #19488a;
+        font-size: 14pt;
+        margin: 5px 0;
+      }
+
+      .invoice-logo p {
+        color: #666;
+        font-size: 9pt;
+        margin: 0;
+        font-weight: bold;
+      }
+
+      .invoice-timing {
+        margin-top: 15px;
+        font-size: 9pt;
+        color: #333;
+      }
+
+      .invoice-timing p {
+        margin: 2px 0;
+        font-weight: normal;
+      }
+
+      .invoice-doctor-info {
+        text-align: right;
+      }
+
+      .reg-no {
+        color: #19488a;
+        font-weight: bold;
+        font-size: 9pt;
+        margin-bottom: 15px;
+      }
+
+      .invoice-doctor-info h3 {
+        color: #19488a;
+        font-size: 16pt;
+        margin: 0 0 5px 0;
+      }
+
+      .invoice-doctor-info p {
+        margin: 2px 0;
+        font-size: 10pt;
+        color: #333;
+      }
+
+      .specialist-text {
+        font-style: italic;
+        color: #666 !important;
+        font-size: 9pt !important;
+        margin-top: 5px !important;
+      }
+
+      .invoice-divider {
+        border-top: 2px dashed #4CAF50;
+        margin: 15px 0;
+      }
+
+      .invoice-title {
+        text-align: center;
+        margin: 20px 0;
+      }
+
+      .invoice-title h2 {
+        color: #19488a;
+        font-size: 18pt;
+        margin: 0;
+      }
+
+      .invoice-title p {
+        color: #666;
+        font-size: 9pt;
+        font-style: italic;
+        margin: 5px 0 0 0;
+      }
+
+      .invoice-details-grid {
+        display: grid;
+        grid-template-columns: 140px 1fr 140px 1fr;
+        row-gap: 12px;
+        column-gap: 10px;
+        margin-bottom: 30px;
+        font-size: 10pt;
+      }
+
+      .detail-label {
+        color: #19488a;
+        font-weight: bold;
+      }
+
+      .detail-value {
+        color: #333;
+      }
+
+      .invoice-table {
+        width: 100%;
+        border-collapse: collapse;
+        margin-bottom: 10px;
+      }
+
+      .invoice-table th {
+        background-color: #19488a !important;
+        color: white !important;
+        padding: 10px;
+        text-align: left;
+        font-size: 10pt;
+      }
+
+      .invoice-table td {
+        padding: 12px 10px;
+        border-bottom: 1px solid #ddd;
+        font-size: 10pt;
+        color: #333;
+      }
+
+      .invoice-table th:last-child,
+      .invoice-table td:last-child {
+        text-align: right;
+      }
+
+      .invoice-table th:first-child,
+      .invoice-table td:first-child {
+        text-align: center;
+        width: 50px;
+      }
+
+      .invoice-total {
+        display: flex;
+        justify-content: flex-end;
+        align-items: center;
+        padding: 15px 10px;
+        background-color: #f2f7fb !important;
+        border: 1px solid #ddd;
+      }
+
+      .total-label {
+        color: #19488a;
+        font-weight: bold;
+        margin-right: 30px;
+      }
+
+      .total-amount {
+        font-weight: bold;
+        font-size: 12pt;
+        color: #19488a;
+      }
+
+      .amount-words {
+        margin-top: 20px;
+        font-size: 10pt;
+      }
+
+      .words-label {
+        color: #19488a;
+        font-weight: bold;
+      }
+
+      .amount-words span:last-child {
+        font-style: italic;
+      }
+
+      .invoice-footer {
+        display: flex;
+        justify-content: space-between;
+        margin-top: 40px;
+        align-items: flex-end;
+      }
+
+      .payment-details {
+        background-color: #e8f5e9 !important;
+        padding: 15px;
+        border-left: 5px solid #4CAF50;
+        width: 350px;
+      }
+
+      .payment-details h4 {
+        color: #4CAF50;
+        margin: 0 0 10px 0;
+        font-size: 10pt;
+      }
+
+      .payment-details p {
+        margin: 4px 0;
+        font-size: 9pt;
+      }
+
+      .status-success {
+        color: #4CAF50;
+      }
+
+      .signature-box {
+        text-align: center;
+        width: 250px;
+      }
+
+      .signature-box p {
+        margin: 0;
+        font-size: 9pt;
+        color: #333;
+      }
+
+      .signature-img {
+        height: 60px;
+        margin: 5px 0;
+      }
+
+      .invoice-disclaimer {
+        margin-top: 40px;
+        font-size: 7.5pt;
+        color: #666;
+        text-align: justify;
+        font-style: italic;
+        line-height: 1.4;
+      }
+
+      .clinic-location {
+        margin-top: 20px;
+        font-size: 9pt;
+        color: #333;
+        line-height: 1.4;
+      }
+
+      /* Session Summary Print Styles */
+      .session-print-container {
+        font-family: 'Inter', sans-serif;
+        padding: 40px;
+        color: #1e293b;
+        background: #ffffff;
+      }
+      .session-print-container h3, .session-print-container h4 {
+        color: #0f172a;
+        margin-bottom: 8px;
+        font-weight: 600;
+      }
+      .session-print-container .session-section {
+        margin-bottom: 25px;
+        border-radius: 8px;
+        border: 1px solid #e2e8f0;
+        padding: 15px;
+        page-break-inside: avoid;
+      }
+      .session-print-container .session-section h4 {
+        border-bottom: 2px solid #0f766e; /* Theme Green */
+        padding-bottom: 5px;
+        margin-top: 0;
+        color: #0f766e;
+        text-transform: uppercase;
+        font-size: 11pt;
+        letter-spacing: 0.5px;
+      }
+      .session-data-grid {
+        display: grid;
+        grid-template-columns: repeat(2, 1fr);
+        gap: 10px 20px;
+        font-size: 10pt;
+      }
+      .session-data-grid .label {
+        font-weight: 600;
+        color: #475569;
+      }
+      .session-data-grid .value {
+        color: #0f172a;
+      }
+      .session-notes-box {
+        background: #f8fafc !important;
+        padding: 10px;
+        border-radius: 4px;
+        font-size: 10pt;
+        white-space: pre-wrap;
+        margin-bottom: 10px;
+      }
+      .modality-table {
+        width: 100%;
+        border-collapse: collapse;
+        margin-top: 10px;
+        font-size: 10pt;
+      }
+      .modality-table th, .modality-table td {
+        border: 1px solid #cbd5e1;
+        padding: 8px;
+        text-align: left;
+      }
+      .modality-table th {
+        background: #f1f5f9 !important;
+        color: #334155;
+        font-weight: 600;
+      }
+      
+      /* Progress indicators on PDF */
+      .pain-scale-badge {
+        display: inline-block;
+        padding: 3px 8px;
+        border-radius: 4px;
+        font-weight: bold;
+        color: white !important;
+      }
+    }
+  </style>
+  <div id="print-template" class="print-only">
+    <div class="invoice-container">
+      <div class="invoice-header">
+        <div class="invoice-logo">
+          <h1>SIDDHITVA</h1>
+          <h2>PHYSIOTHERAPY CLINIC</h2>
+          <p>ADVANCE ORTHO REHAB | SPORTS INJURY | FITNESS</p>
+          <div class="invoice-timing">
+            <p>TIMING:</p>
+            <p>Morning: 9:00 AM to 2:00 PM</p>
+            <p>Evening: 4:00 PM to 9:00 PM</p>
+          </div>
+        </div>
+        <div class="invoice-doctor-info">
+          <p class="reg-no">Reg. No. 2017/03/PT/005775</p>
+          <h3>Dr. Priyanka Jadhao</h3>
+          <p>Consultant Physiotherapist</p>
+          <p><strong>B.P.Th, M.P.Th (Ortho) (Musculoskeletal PT)</strong></p>
+          <p>KEM Hospital, Mumbai</p>
+          <p class="specialist-text">NDT Specialist, Aquatherapist, Women Health Specialist</p>
+        </div>
+      </div>
+      <div class="invoice-divider"></div>
+      <div class="invoice-title">
+        <h2>INVOICE / BILL OF SUPPLY</h2>
+        <p>(Issued under Section 31 of the CGST Act, 2017 for Exempted Healthcare Services)</p>
+      </div>
+      <div class="invoice-details-grid">
+        <div class="detail-label">Invoice No:</div>
+        <div class="detail-value" id="print-inv-no"></div>
+        <div class="detail-label">Date / Time:</div>
+        <div class="detail-value" id="print-date"></div>
+        <div class="detail-label">Patient Name:</div>
+        <div class="detail-value" id="print-patient"></div>
+        <div class="detail-label">Age / Gender:</div>
+        <div class="detail-value" id="print-age-gender"></div>
+        <div class="detail-label">UHID / Case No:</div>
+        <div class="detail-value" id="print-uhid"></div>
+        <div class="detail-label">Contact No:</div>
+        <div class="detail-value" id="print-contact"></div>
+        <div class="detail-label">Diagnosis:</div>
+        <div class="detail-value" id="print-diagnosis"></div>
+        <div class="detail-label">Treatment Period:</div>
+        <div class="detail-value" id="print-period"></div>
+      </div>
+      <table class="invoice-table">
+        <thead>
+          <tr>
+            <th>Sr.</th>
+            <th>Description of Service</th>
+            <th>SAC Code</th>
+            <th>Amount (INR)</th>
+          </tr>
+        </thead>
+        <tbody id="print-items-body">
+        </tbody>
+      </table>
+      <div class="invoice-total">
+        <span class="total-label">TOTAL PAYABLE AMOUNT:</span>
+        <span class="total-amount" id="print-total"></span>
+      </div>
+      <div class="amount-words">
+        <span class="words-label">Amount in Words:</span>
+        <span id="print-words"></span>
+      </div>
+      <div class="invoice-footer">
+        <div class="payment-details">
+          <h4>PAYMENT TRANSACTION DETAILS</h4>
+          <p>Payment Status: <strong id="print-status" class="status-success">SUCCESSFULLY PAID / SETTLED</strong></p>
+          <p>Mode of Payment: <span id="print-method">UPI / Digital Wallet</span></p>
+        </div>
+        <div class="signature-box">
+          <p><strong>For SIDDHITVA PHYSIOTHERAPY CLINIC</strong></p>
+          <div class="signature-img"
+            style="border-bottom: none; display: flex; align-items: center; justify-content: center;"><img
+              src="Dr. Sign.jpeg" alt="Signature" style="max-height: 60px;"></div>
+          <p><strong>Authorized Signatory</strong></p>
+        </div>
+      </div>
+      <div class="invoice-disclaimer">
+        Legal Disclaimer & TPA Notes: This is a secure computer-generated billing document issued by Siddhitva
+        Physiotherapy Clinic for services exempt from Goods and Services Tax (GST) under Notification No.
+        12/2017-Central Tax (Rate), Heading 9993 (Human Health Services). For the purpose of Insurance Reimbursement
+        claims and TPA audits, this document must be presented alongside active clinical case records, daily session
+        charts, and must carry the physical stamp and verification counter-signature of the practicing Medical
+        Practitioner.
+      </div>
+      <div class="clinic-location">
+        <strong>Clinic Location:</strong><br>
+        Vanshree Srushti CHS,<br>
+        Khadakpada Circle, Kalyan (West) - 421301<br>
+        Contact: +91 7208209333 | priyankajadhao.pt@gmail.com
+      </div>
+    </div>
+  </div>
+
+  <!-- Session Summary Print Template -->
+  <div id="print-session-template" class="print-only">
+    <div class="session-print-container">
+      <!-- Header is same as invoice -->
+      <div class="invoice-header">
+        <div class="invoice-logo">
+          <h1 style="color:#0f766e;">SIDDHITVA</h1>
+          <h2 style="color:#0f766e;">PHYSIOTHERAPY CLINIC</h2>
+          <p>ADVANCE ORTHO REHAB | SPORTS INJURY | FITNESS</p>
+        </div>
+        <div class="invoice-doctor-info">
+          <p class="reg-no">Reg. No. 2017/03/PT/005775</p>
+          <h3 style="color:#0f766e;">Dr. Priyanka Jadhao</h3>
+          <p>Consultant Physiotherapist</p>
+          <p><strong>B.P.Th, M.P.Th (Ortho)</strong></p>
+        </div>
+      </div>
+      <div class="invoice-divider" style="border-color:#0f766e;"></div>
+      
+      <div class="invoice-title">
+        <h2 style="color:#1e293b; font-size:16pt; margin:10px 0;">CLINICAL SESSION SUMMARY</h2>
+      </div>
+
+      <!-- Session Info -->
+      <div class="session-section">
+        <h4>Session Information</h4>
+        <div class="session-data-grid">
+          <div><span class="label">Patient Name:</span> <span class="value" id="print-ss-patient"></span></div>
+          <div><span class="label">Session No:</span> <span class="value" id="print-ss-number"></span></div>
+          <div><span class="label">Date:</span> <span class="value" id="print-ss-date"></span></div>
+          <div><span class="label">Time & Duration:</span> <span class="value" id="print-ss-time-dur"></span></div>
+        </div>
+      </div>
+
+      <!-- Clinical Findings -->
+      <div class="session-section">
+        <h4>Clinical Status</h4>
+        <div class="session-data-grid" style="margin-bottom:15px;">
+          <div>
+            <span class="label">Pain Score (Before):</span> 
+            <span class="value" id="print-ss-pain-before"></span>
+          </div>
+          <div>
+            <span class="label">Pain Score (After):</span> 
+            <span class="value" id="print-ss-pain-after"></span>
+          </div>
+        </div>
+        <div class="label">Symptoms Present:</div>
+        <div class="session-notes-box" id="print-ss-symptoms"></div>
+        <div class="label">Observation Notes:</div>
+        <div class="session-notes-box" id="print-ss-observations"></div>
+      </div>
+
+      <!-- Treatment Given -->
+      <div class="session-section">
+        <h4>Treatment Administered</h4>
+        <div class="label" style="margin-bottom:5px;">Electrotherapy Modalities:</div>
+        <table class="modality-table">
+          <thead>
+            <tr><th>Modality</th><th>Duration</th><th>Intensity</th><th>Notes</th></tr>
+          </thead>
+          <tbody id="print-ss-modalities-body">
+            <!-- Dynamic -->
+          </tbody>
+        </table>
+        
+        <div class="label" style="margin-top:15px;">Manual Therapy Notes:</div>
+        <div class="session-notes-box" id="print-ss-manual-therapy"></div>
+      </div>
+
+      <!-- Follow Up -->
+      <div class="session-section">
+        <h4>Plan & Recommendations</h4>
+        <div class="label">Precautions & Advice:</div>
+        <div class="session-notes-box" id="print-ss-precautions"></div>
+        <div class="session-data-grid" style="margin-top:10px;">
+          <div><span class="label">Recommended Frequency:</span> <span class="value" id="print-ss-frequency"></span></div>
+          <div><span class="label">Next Visit Date:</span> <span class="value" id="print-ss-next-visit"></span></div>
+        </div>
+      </div>
+
+      <!-- Footer Signatures -->
+      <div class="invoice-footer" style="margin-top:60px;">
+        <div class="payment-details" style="background:transparent !important; border:none; padding:0; width:auto;">
+          <p style="color:#64748b; font-size:9pt;"><em>This document is generated for patient records.</em></p>
+        </div>
+        <div class="signature-box">
+          <p><strong>For SIDDHITVA PHYSIOTHERAPY CLINIC</strong></p>
+          <div class="signature-img" style="border-bottom: none; display: flex; align-items: center; justify-content: center;">
+            <img src="Dr. Sign.jpeg" alt="Signature" style="max-height: 60px;">
+          </div>
+          <p><strong>Authorized Signatory</strong></p>
+        </div>
+      </div>
+      
+    </div>
+  </div>
+
+  <!-- Scripts -->
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="supabase-config.js"></script>
+  <script src="auth-guard.js"></script>
+  <script src="patient-dashboard.js"></script>
+  <script src="notifications.js"></script>
+</body>
+
+</html>

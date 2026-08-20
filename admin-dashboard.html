@@ -1,0 +1,684 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Admin Dashboard — Siddhitva Physiotherapy Clinic</title>
+  <meta name="description" content="Doctor & Admin dashboard for Siddhitva Physiotherapy Clinic — manage patients, appointments, services, testimonials, billing and schedule." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Outfit:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="admin-dashboard.css" />
+</head>
+<body class="admin-body">
+
+  <!-- ===== SIDEBAR ===== -->
+  <aside class="sidebar" id="sidebar">
+    <div class="sidebar-header">
+      <div class="sidebar-logo">
+        <img src="siddhitva logo.png" alt="Siddhitva Logo" style="height: 38px; width: auto; object-fit: contain;">
+      </div>
+      <div class="sidebar-brand">
+        <h3>Siddhitva</h3>
+        <span>Admin Panel</span>
+      </div>
+    </div>
+
+    <nav class="sidebar-nav">
+      <a href="#" class="sidebar-link active" data-section="overview" id="nav-overview">
+        <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M3.75 6A2.25 2.25 0 0 1 6 3.75h2.25A2.25 2.25 0 0 1 10.5 6v2.25a2.25 2.25 0 0 1-2.25 2.25H6a2.25 2.25 0 0 1-2.25-2.25V6ZM3.75 15.75A2.25 2.25 0 0 1 6 13.5h2.25a2.25 2.25 0 0 1 2.25 2.25V18a2.25 2.25 0 0 1-2.25 2.25H6A2.25 2.25 0 0 1 3.75 18v-2.25ZM13.5 6a2.25 2.25 0 0 1 2.25-2.25H18A2.25 2.25 0 0 1 20.25 6v2.25A2.25 2.25 0 0 1 18 10.5h-2.25a2.25 2.25 0 0 1-2.25-2.25V6ZM13.5 15.75a2.25 2.25 0 0 1 2.25-2.25H18a2.25 2.25 0 0 1 2.25 2.25V18A2.25 2.25 0 0 1 18 20.25h-2.25a2.25 2.25 0 0 1-2.25-2.25v-2.25Z" /></svg>
+        <span>Overview</span>
+      </a>
+      <a href="#" class="sidebar-link" data-section="patients" id="nav-patients">
+        <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M15 19.128a9.38 9.38 0 0 0 2.625.372 9.337 9.337 0 0 0 4.121-.952 4.125 4.125 0 0 0-7.533-2.493M15 19.128v-.003c0-1.113-.285-2.16-.786-3.07M15 19.128v.106A12.318 12.318 0 0 1 8.624 21c-2.331 0-4.512-.645-6.374-1.766l-.001-.109a6.375 6.375 0 0 1 11.964-3.07M12 6.375a3.375 3.375 0 1 1-6.75 0 3.375 3.375 0 0 1 6.75 0Zm8.25 2.25a2.625 2.625 0 1 1-5.25 0 2.625 2.625 0 0 1 5.25 0Z" /></svg>
+        <span>Patients</span>
+      </a>
+      <a href="#" class="sidebar-link" data-section="appointments" id="nav-appointments">
+        <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M6.75 3v2.25M17.25 3v2.25M3 18.75V7.5a2.25 2.25 0 0 1 2.25-2.25h13.5A2.25 2.25 0 0 1 21 7.5v11.25m-18 0A2.25 2.25 0 0 0 5.25 21h13.5A2.25 2.25 0 0 0 21 18.75m-18 0v-7.5A2.25 2.25 0 0 1 5.25 9h13.5A2.25 2.25 0 0 1 21 11.25v7.5" /></svg>
+        <span>Appointments</span>
+      </a>
+      <a href="#" class="sidebar-link" data-section="services" id="nav-services">
+        <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M9.813 15.904 9 18.75l-.813-2.846a4.5 4.5 0 0 0-3.09-3.09L2.25 12l2.846-.813a4.5 4.5 0 0 0 3.09-3.09L9 5.25l.813 2.846a4.5 4.5 0 0 0 3.09 3.09L15.75 12l-2.846.813a4.5 4.5 0 0 0-3.09 3.09ZM18.259 8.715 18 9.75l-.259-1.035a3.375 3.375 0 0 0-2.455-2.456L14.25 6l1.036-.259a3.375 3.375 0 0 0 2.455-2.456L18 2.25l.259 1.035a3.375 3.375 0 0 0 2.455 2.456L21.75 6l-1.036.259a3.375 3.375 0 0 0-2.455 2.456Z" /></svg>
+        <span>Services</span>
+      </a>
+      <a href="#" class="sidebar-link" data-section="testimonials" id="nav-testimonials">
+        <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M7.5 8.25h9m-9 3H12m-9.75 1.51c0 1.6 1.123 2.994 2.707 3.227 1.129.166 2.27.293 3.423.379.35.026.67.21.865.501L12 21l2.755-4.133a1.14 1.14 0 0 1 .865-.501 48.172 48.172 0 0 0 3.423-.379c1.584-.233 2.707-1.626 2.707-3.228V6.741c0-1.602-1.123-2.995-2.707-3.228A48.394 48.394 0 0 0 12 3c-2.392 0-4.744.175-7.043.513C3.373 3.746 2.25 5.14 2.25 6.741v6.018Z" /></svg>
+        <span>Testimonials</span>
+      </a>
+      <a href="#" class="sidebar-link" data-section="billing" id="nav-billing">
+        <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M2.25 18.75a60.07 60.07 0 0 1 15.797 2.101c.727.198 1.453-.342 1.453-1.096V18.75M3.75 4.5v.75A.75.75 0 0 1 3 6h-.75m0 0v-.375c0-.621.504-1.125 1.125-1.125H20.25M2.25 6v9m18-10.5v.75c0 .414.336.75.75.75h.75m-1.5-1.5h.375c.621 0 1.125.504 1.125 1.125v9.75c0 .621-.504 1.125-1.125 1.125h-.375m1.5-1.5H21a.75.75 0 0 0-.75.75v.75m0 0H3.75m0 0h-.375a1.125 1.125 0 0 1-1.125-1.125V15m1.5 1.5v-.75A.75.75 0 0 0 3 15h-.75M15 10.5a3 3 0 1 1-6 0 3 3 0 0 1 6 0Zm3 0h.008v.008H18V10.5Zm-12 0h.008v.008H6V10.5Z" /></svg>
+        <span>Billing</span>
+      </a>
+      <a href="#" class="sidebar-link" data-section="schedule" id="nav-schedule">
+        <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M12 6v6h4.5m4.5 0a9 9 0 1 1-18 0 9 9 0 0 1 18 0Z" /></svg>
+        <span>Schedule</span>
+      </a>
+    </nav>
+
+    <div class="sidebar-footer">
+      <a href="index.html" class="sidebar-link">
+        <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="m2.25 12 8.954-8.955c.44-.439 1.152-.439 1.591 0L21.75 12M4.5 9.75v10.125c0 .621.504 1.125 1.125 1.125H9.75v-4.875c0-.621.504-1.125 1.125-1.125h2.25c.621 0 1.125.504 1.125 1.125V21h4.125c.621 0 1.125-.504 1.125-1.125V9.75M8.25 21h8.25" /></svg>
+        <span>Back to Site</span>
+      </a>
+      <a href="#" class="sidebar-link sidebar-logout" id="btn-logout">
+        <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M15.75 9V5.25A2.25 2.25 0 0 0 13.5 3h-6a2.25 2.25 0 0 0-2.25 2.25v13.5A2.25 2.25 0 0 0 7.5 21h6a2.25 2.25 0 0 0 2.25-2.25V15m3 0 3-3m0 0-3-3m3 3H9" /></svg>
+        <span>Sign Out</span>
+      </a>
+    </div>
+  </aside>
+
+  <!-- Mobile Sidebar Toggle -->
+  <button class="sidebar-toggle" id="sidebar-toggle" aria-label="Toggle sidebar">
+    <span></span><span></span><span></span>
+  </button>
+  <div class="sidebar-overlay" id="sidebar-overlay"></div>
+
+  <!-- ===== MAIN CONTENT ===== -->
+  <main class="admin-main" id="admin-main">
+    <!-- Top Bar -->
+    <header class="admin-topbar" id="admin-topbar">
+      <div class="topbar-left">
+        <h1 id="page-title">Overview</h1>
+        <p id="page-subtitle">Welcome back, <span id="admin-name">Doctor</span></p>
+      </div>
+      <div class="topbar-right">
+        <div class="topbar-date" id="topbar-date"></div>
+        <div class="topbar-avatar" id="topbar-avatar">DS</div>
+      </div>
+    </header>
+
+    <!-- ===== SECTION: OVERVIEW ===== -->
+    <section class="admin-section active" id="section-overview">
+      <div class="stats-grid">
+        <div class="stat-card stat-card-patients">
+          <div class="stat-card-icon">
+            <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M15 19.128a9.38 9.38 0 0 0 2.625.372 9.337 9.337 0 0 0 4.121-.952 4.125 4.125 0 0 0-7.533-2.493M15 19.128v-.003c0-1.113-.285-2.16-.786-3.07M15 19.128v.106A12.318 12.318 0 0 1 8.624 21c-2.331 0-4.512-.645-6.374-1.766l-.001-.109a6.375 6.375 0 0 1 11.964-3.07M12 6.375a3.375 3.375 0 1 1-6.75 0 3.375 3.375 0 0 1 6.75 0Zm8.25 2.25a2.625 2.625 0 1 1-5.25 0 2.625 2.625 0 0 1 5.25 0Z" /></svg>
+          </div>
+          <div class="stat-card-content">
+            <p class="stat-card-label">Total Patients</p>
+            <h2 class="stat-card-value" id="stat-patients">—</h2>
+          </div>
+        </div>
+        <div class="stat-card stat-card-appointments">
+          <div class="stat-card-icon">
+            <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M6.75 3v2.25M17.25 3v2.25M3 18.75V7.5a2.25 2.25 0 0 1 2.25-2.25h13.5A2.25 2.25 0 0 1 21 7.5v11.25m-18 0A2.25 2.25 0 0 0 5.25 21h13.5A2.25 2.25 0 0 0 21 18.75m-18 0v-7.5A2.25 2.25 0 0 1 5.25 9h13.5A2.25 2.25 0 0 1 21 11.25v7.5" /></svg>
+          </div>
+          <div class="stat-card-content">
+            <p class="stat-card-label">Today's Appointments</p>
+            <h2 class="stat-card-value" id="stat-today-appts">—</h2>
+          </div>
+        </div>
+        <div class="stat-card stat-card-pending">
+          <div class="stat-card-icon">
+            <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M12 6v6h4.5m4.5 0a9 9 0 1 1-18 0 9 9 0 0 1 18 0Z" /></svg>
+          </div>
+          <div class="stat-card-content">
+            <p class="stat-card-label">Pending Requests</p>
+            <h2 class="stat-card-value" id="stat-pending">—</h2>
+          </div>
+        </div>
+        <div class="stat-card stat-card-revenue">
+          <div class="stat-card-icon">
+            <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M15 8.25H9m6 3H9m3 6-3-3h1.5a3 3 0 1 0 0-6M21 12a9 9 0 1 1-18 0 9 9 0 0 1 18 0Z" /></svg>
+          </div>
+          <div class="stat-card-content">
+            <p class="stat-card-label">Total Revenue</p>
+            <h2 class="stat-card-value" id="stat-revenue">—</h2>
+          </div>
+        </div>
+      </div>
+
+      <!-- Recent Appointments Table -->
+      <div class="admin-card">
+        <div class="admin-card-header">
+          <h3>Recent Appointments</h3>
+          <button class="btn-admin-sm" id="btn-view-all-appts" data-goto="appointments">View All</button>
+        </div>
+        <div class="table-responsive">
+          <table class="admin-table" id="table-recent-appts">
+            <thead>
+              <tr><th>Patient</th><th>Service</th><th>Date</th><th>Status</th><th>Actions</th></tr>
+            </thead>
+            <tbody id="tbody-recent-appts">
+              <tr><td colspan="5" class="table-empty">Loading...</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== SECTION: PATIENTS ===== -->
+    <section class="admin-section" id="section-patients">
+      <div class="admin-card">
+        <div class="admin-card-header">
+          <h3>All Patients</h3>
+          <button class="btn-admin" id="btn-add-patient">+ Add Patient</button>
+        </div>
+        <div class="table-responsive">
+          <table class="admin-table" id="table-patients">
+            <thead>
+              <tr><th>Name</th><th>Email / Phone</th><th>Age/Gender</th><th>Joined</th><th>Actions</th></tr>
+            </thead>
+            <tbody id="tbody-patients">
+              <tr><td colspan="6" class="table-empty">Loading...</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== SECTION: APPOINTMENTS ===== -->
+    <section class="admin-section" id="section-appointments">
+      <div class="admin-card">
+        <div class="admin-card-header">
+          <h3>All Appointments</h3>
+          <div class="admin-card-filters">
+            <button class="btn-admin" id="btn-admin-book-appt" style="margin-right: 10px;">+ Book Appointment</button>
+            <select id="filter-appt-status" class="admin-select">
+              <option value="">All Status</option>
+              <option value="pending">Pending</option>
+              <option value="confirmed">Confirmed</option>
+              <option value="completed">Completed</option>
+              <option value="cancelled">Cancelled</option>
+            </select>
+          </div>
+        </div>
+        <div class="table-responsive">
+          <table class="admin-table" id="table-appointments">
+            <thead>
+              <tr><th>Patient</th><th>Service</th><th>Date</th><th>Time</th><th>Notes</th><th>Status</th><th>Actions</th></tr>
+            </thead>
+            <tbody id="tbody-appointments">
+              <tr><td colspan="7" class="table-empty">Loading...</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== SECTION: SERVICES ===== -->
+    <section class="admin-section" id="section-services">
+      <div class="admin-card">
+        <div class="admin-card-header">
+          <h3>Manage Services</h3>
+          <button class="btn-admin" id="btn-add-service">+ Add Service</button>
+        </div>
+        <div class="table-responsive">
+          <table class="admin-table" id="table-services">
+            <thead>
+              <tr><th>Name</th><th>Description</th><th>Active</th><th>Actions</th></tr>
+            </thead>
+            <tbody id="tbody-services">
+              <tr><td colspan="4" class="table-empty">Loading...</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== SECTION: TESTIMONIALS ===== -->
+    <section class="admin-section" id="section-testimonials">
+      <div class="admin-card">
+        <div class="admin-card-header">
+          <h3>Manage Testimonials</h3>
+          <button class="btn-admin" id="btn-add-testimonial">+ Add Testimonial</button>
+        </div>
+        <div class="table-responsive">
+          <table class="admin-table" id="table-testimonials">
+            <thead>
+              <tr><th>Patient</th><th>Treatment</th><th>Rating</th><th>Published</th><th>Actions</th></tr>
+            </thead>
+            <tbody id="tbody-testimonials">
+              <tr><td colspan="5" class="table-empty">Loading...</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== SECTION: BILLING ===== -->
+    <section class="admin-section" id="section-billing">
+      <div class="admin-card">
+        <div class="admin-card-header">
+          <h3>Billing Records</h3>
+          <button class="btn-admin" id="btn-add-bill">+ Add Bill</button>
+        </div>
+        <div class="table-responsive">
+          <table class="admin-table" id="table-billing">
+            <thead>
+              <tr><th>Patient</th><th>Description</th><th>Amount (₹)</th><th>Date</th><th>Method</th><th>Status</th><th>Actions</th></tr>
+            </thead>
+            <tbody id="tbody-billing">
+              <tr><td colspan="7" class="table-empty">Loading...</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== SECTION: SCHEDULE ===== -->
+    <section class="admin-section" id="section-schedule">
+      <div class="admin-card">
+        <div class="admin-card-header">
+          <h3>Weekly Schedule</h3>
+          <button class="btn-admin" id="btn-save-schedule">Save Schedule</button>
+        </div>
+        <div class="schedule-grid" id="schedule-grid">
+          <!-- Dynamically filled by JS -->
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ===== MODAL ===== -->
+  <!-- Modal: Book Appointment -->
+  <div class="modal-overlay" id="modal-book-appt-overlay">
+    <div class="modal" id="modal-book-appt" style="max-width: 600px;">
+      <div class="modal-header">
+        <h3 id="modal-book-appt-title">Book Appointment</h3>
+        <button class="modal-close" id="modal-book-appt-close">&times;</button>
+      </div>
+      <div class="modal-body">
+        <form id="form-book-appt">
+          <div class="form-row" style="display:flex; gap:15px; margin-bottom:15px;">
+            <div class="modal-form-group" style="flex:1;">
+              <label for="book-appt-patient">Patient <span class="required">*</span></label>
+              <select id="book-appt-patient" required>
+                <option value="">Select patient...</option>
+              </select>
+            </div>
+            <div class="modal-form-group" style="flex:1;">
+              <label for="book-appt-service">Service <span class="required">*</span></label>
+              <select id="book-appt-service" required>
+                <option value="">Select service...</option>
+              </select>
+            </div>
+          </div>
+          
+          <div class="modal-form-group" style="margin-bottom:15px;">
+            <label>Appointment Slots <span class="required">*</span></label>
+            <div id="book-appt-slots-container" style="background: #f8fafc; padding: 15px; border-radius: 6px; border: 1px solid #e2e8f0; margin-bottom:10px; display:flex; flex-direction:column; gap:10px;">
+              <!-- Dynamic slots will go here -->
+            </div>
+            <button type="button" id="btn-add-appt-slot" class="btn-admin" style="padding: 6px 12px; font-size:13px; background:#10b981; border-radius: 4px;">+ Add Time Slot</button>
+          </div>
+
+          <div class="modal-form-group">
+            <label for="book-appt-notes">Notes</label>
+            <textarea id="book-appt-notes" rows="2" placeholder="Optional notes..."></textarea>
+          </div>
+          <button type="submit" class="btn-admin" style="width: 100%; margin-top: 10px;">Book Appointments</button>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <div class="modal-overlay" id="modal-overlay">
+    <div class="modal" id="modal">
+      <div class="modal-header">
+        <h3 id="modal-title">Modal</h3>
+        <button class="modal-close" id="modal-close">&times;</button>
+      </div>
+      <div class="modal-body" id="modal-body">
+        <!-- Dynamic content -->
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal: Session Summaries List -->
+  <div class="modal-overlay" id="modal-sessions-overlay">
+    <div class="modal" id="modal-sessions" style="max-width: 800px;">
+      <div class="modal-header">
+        <h3 id="modal-sessions-title">Session Summaries</h3>
+        <button class="modal-close" id="modal-sessions-close">&times;</button>
+      </div>
+      <div class="modal-body">
+        <div style="display: flex; justify-content: space-between; margin-bottom: 15px; align-items: center;">
+          <div>
+            <strong>Planned Sessions:</strong> <span id="sessions-planned-display">0</span>
+            <button id="btn-edit-planned-sessions" class="btn-admin" style="padding: 4px 8px; font-size: 12px; margin-left: 10px; background: #64748b;">Edit</button>
+          </div>
+          <button class="btn-admin" id="btn-add-session">+ Add Session Summary</button>
+        </div>
+        <div class="table-responsive">
+          <table class="admin-table">
+            <thead>
+              <tr><th>Session #</th><th>Date</th><th>Pain (Before/After)</th><th>Actions</th></tr>
+            </thead>
+            <tbody id="tbody-sessions-list">
+              <!-- Dynamically populated -->
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal: Edit Planned Sessions -->
+  <div class="modal-overlay" id="modal-planned-sessions-overlay">
+    <div class="modal" id="modal-planned-sessions" style="max-width: 400px;">
+      <div class="modal-header">
+        <h3>Edit Planned Sessions</h3>
+        <button class="modal-close" id="modal-planned-sessions-close">&times;</button>
+      </div>
+      <div class="modal-body">
+        <form id="form-planned-sessions">
+          <div class="form-group">
+            <label>Total Planned Sessions (Optional)</label>
+            <input type="number" id="input-planned-sessions" min="0" placeholder="e.g. 10">
+          </div>
+          <button type="submit" class="btn-admin" style="width:100%">Save</button>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal: Session Summary Form -->
+  <div class="modal-overlay" id="modal-session-form-overlay">
+    <div class="modal" id="modal-session-form" style="max-width: 800px; max-height: 90vh; overflow-y: auto;">
+      <div class="modal-header">
+        <h3 id="modal-session-form-title">Add Session Summary</h3>
+        <button class="modal-close" id="modal-session-form-close">&times;</button>
+      </div>
+      <div class="modal-body">
+        <form id="form-session-summary">
+          <input type="hidden" id="session-summary-id">
+          
+          <h4 style="margin-bottom:10px; border-bottom:1px solid #e2e8f0; padding-bottom:5px;">1. Session Information</h4>
+          <div class="form-row" style="display:flex; gap:15px; margin-bottom:15px; flex-wrap:wrap;">
+            <div class="form-group" style="flex:1; min-width:120px;">
+              <label>Session Number *</label>
+              <input type="number" id="session-num" required>
+            </div>
+            <div class="form-group" style="flex:1; min-width:150px;">
+              <label>Date *</label>
+              <input type="date" id="session-date" required>
+            </div>
+            <div class="form-group" style="flex:1; min-width:120px;">
+              <label>Time</label>
+              <input type="time" id="session-time" required>
+            </div>
+            <div class="form-group" style="flex:1; min-width:120px;">
+              <label>Duration (mins)</label>
+              <input type="number" id="session-duration" value="45">
+            </div>
+          </div>
+
+          <h4 style="margin-bottom:10px; border-bottom:1px solid #e2e8f0; padding-bottom:5px;">2. Condition & Observations</h4>
+          <div class="form-row" style="display:flex; gap:15px; margin-bottom:15px;">
+            <div class="form-group" style="flex:1;">
+              <label>Pain Score Before (0-10)</label>
+              <input type="number" id="session-pain-before" min="0" max="10">
+            </div>
+            <div class="form-group" style="flex:1;">
+              <label>Pain Score After (0-10)</label>
+              <input type="number" id="session-pain-after" min="0" max="10">
+            </div>
+          </div>
+          <div class="form-group">
+            <label>Symptoms Present</label>
+            <textarea id="session-symptoms" rows="2"></textarea>
+          </div>
+          <div class="form-group">
+            <label>Observation Notes</label>
+            <textarea id="session-observations" rows="2"></textarea>
+          </div>
+
+          <h4 style="margin-bottom:10px; border-bottom:1px solid #e2e8f0; padding-bottom:5px;">3. Treatment Given</h4>
+          <div class="form-group">
+            <label style="display:flex; justify-content:space-between; align-items:center; margin-bottom:10px;">
+              Electrotherapy Modalities Used
+              <button type="button" id="btn-add-modality" class="btn-admin" style="padding: 4px 10px; font-size:12px; background:#10b981;">+ Add Modality</button>
+            </label>
+            <div id="modalities-container" style="background: #f8fafc; padding: 15px; border-radius: 6px; border: 1px solid #e2e8f0; margin-bottom:15px; display:flex; flex-direction:column; gap:10px;">
+              <!-- Dynamic modality rows go here -->
+            </div>
+          </div>
+          <div class="form-group">
+            <label>Manual Therapy Notes</label>
+            <textarea id="session-manual-therapy" rows="2"></textarea>
+          </div>
+
+          <h4 style="margin-bottom:10px; border-bottom:1px solid #e2e8f0; padding-bottom:5px;">4. Follow Up</h4>
+          <div class="form-group">
+            <label>Precautions & Advice</label>
+            <textarea id="session-precautions" rows="2"></textarea>
+          </div>
+          <div class="form-row" style="display:flex; gap:15px; margin-bottom:15px;">
+            <div class="form-group" style="flex:1;">
+              <label>Next Visit Date</label>
+              <input type="date" id="session-next-visit">
+            </div>
+            <div class="form-group" style="flex:1;">
+              <label>Recommended Frequency</label>
+              <input type="text" id="session-frequency" placeholder="e.g. Twice a week">
+            </div>
+          </div>
+          
+          <button type="submit" class="btn-admin" style="width:100%; margin-top:10px; padding:12px;">Save Session Summary</button>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast -->
+  <div class="admin-toast" id="admin-toast">
+    <span id="admin-toast-msg"></span>
+  </div>
+
+  <!-- ===== INVOICE PRINT TEMPLATE (Hidden until print) ===== -->
+  <div id="print-template" class="print-only">
+    <div class="invoice-container">
+      <!-- Header -->
+      <div class="invoice-header">
+        <div class="invoice-logo">
+          <h1>SIDDHITVA</h1>
+          <h2>PHYSIOTHERAPY CLINIC</h2>
+          <p>ADVANCE ORTHO REHAB | SPORTS INJURY | FITNESS</p>
+          <div class="invoice-timing">
+            <p>TIMING:</p>
+            <p>Morning: 9:00 AM to 2:00 PM</p>
+            <p>Evening: 4:00 PM to 9:00 PM</p>
+          </div>
+        </div>
+        <div class="invoice-doctor-info">
+          <p class="reg-no">Reg. No. 2017/03/PT/005775</p>
+          <h3>Dr. Priyanka Jadhao</h3>
+          <p>Consultant Physiotherapist</p>
+          <p><strong>B.P.Th, M.P.Th (Ortho) (Musculoskeletal PT)</strong></p>
+          <p>KEM Hospital, Mumbai</p>
+          <p class="specialist-text">NDT Specialist, Aquatherapist, Women Health Specialist</p>
+        </div>
+      </div>
+
+      <div class="invoice-divider"></div>
+
+      <!-- Title -->
+      <div class="invoice-title">
+        <h2>INVOICE / BILL OF SUPPLY</h2>
+        <p>(Issued under Section 31 of the CGST Act, 2017 for Exempted Healthcare Services)</p>
+      </div>
+
+      <!-- Details Grid -->
+      <div class="invoice-details-grid">
+        <div class="detail-label">Invoice No:</div>
+        <div class="detail-value" id="print-inv-no"></div>
+        <div class="detail-label">Date / Time:</div>
+        <div class="detail-value" id="print-date"></div>
+
+        <div class="detail-label">Patient Name:</div>
+        <div class="detail-value" id="print-patient"></div>
+        <div class="detail-label">Age / Gender:</div>
+        <div class="detail-value" id="print-age-gender"></div>
+
+        <div class="detail-label">UHID / Case No:</div>
+        <div class="detail-value" id="print-uhid"></div>
+        <div class="detail-label">Contact No:</div>
+        <div class="detail-value" id="print-contact"></div>
+
+        <div class="detail-label">Diagnosis:</div>
+        <div class="detail-value" id="print-diagnosis"></div>
+        <div class="detail-label">Treatment Period:</div>
+        <div class="detail-value" id="print-period"></div>
+      </div>
+
+      <!-- Line Items Table -->
+      <table class="invoice-table">
+        <thead>
+          <tr>
+            <th>Sr.</th>
+            <th>Description of Service</th>
+            <th>SAC Code</th>
+            <th>Amount (INR)</th>
+          </tr>
+        </thead>
+        <tbody id="print-items-body">
+          <!-- Injected via JS -->
+        </tbody>
+      </table>
+
+      <!-- Total -->
+      <div class="invoice-total">
+        <span class="total-label">TOTAL PAYABLE AMOUNT:</span>
+        <span class="total-amount" id="print-total"></span>
+      </div>
+
+      <div class="amount-words">
+        <span class="words-label">Amount in Words:</span>
+        <span id="print-words"></span>
+      </div>
+
+      <!-- Footer/Payment -->
+      <div class="invoice-footer">
+        <div class="payment-details">
+          <h4>PAYMENT TRANSACTION DETAILS</h4>
+          <p>Payment Status: <strong id="print-status" class="status-success">SUCCESSFULLY PAID / SETTLED</strong></p>
+          <p>Mode of Payment: <span id="print-method">UPI / Digital Wallet</span></p>
+        </div>
+        <div class="signature-box">
+          <p><strong>For SIDDHITVA PHYSIOTHERAPY CLINIC</strong></p>
+          <div class="signature-img" style="border-bottom: none; display: flex; align-items: center; justify-content: center;"><img src="Dr. Sign.jpeg" alt="Signature" style="max-height: 60px;"></div>
+          <p><strong>Authorized Signatory</strong></p>
+        </div>
+      </div>
+
+      <!-- Disclaimer -->
+      <div class="invoice-disclaimer">
+        Legal Disclaimer & TPA Notes: This is a secure computer-generated billing document issued by Siddhitva Physiotherapy Clinic for services exempt from Goods and Services Tax (GST) under Notification No. 12/2017-Central Tax (Rate), Heading 9993 (Human Health Services). For the purpose of Insurance Reimbursement claims and TPA audits, this document must be presented alongside active clinical case records, daily session charts, and must carry the physical stamp and verification counter-signature of the practicing Medical Practitioner.
+      </div>
+      
+      <div class="clinic-location">
+        <strong>Clinic Location:</strong><br>
+        Vanshree Srushti CHS,<br>
+        Khadakpada Circle, Kalyan (West) - 421301<br>
+        Contact: +91 7208209333  |  priyankajadhao.pt@gmail.com
+      </div>
+    </div>
+  </div>
+
+  <!-- Session Summary Print Template -->
+  <div id="print-session-template" class="print-only">
+    <div class="session-print-container">
+      <!-- Header is same as invoice -->
+      <div class="invoice-header">
+        <div class="invoice-logo">
+          <h1 style="color:#0f766e;">SIDDHITVA</h1>
+          <h2 style="color:#0f766e;">PHYSIOTHERAPY CLINIC</h2>
+          <p>ADVANCE ORTHO REHAB | SPORTS INJURY | FITNESS</p>
+        </div>
+        <div class="invoice-doctor-info">
+          <p class="reg-no">Reg. No. 2017/03/PT/005775</p>
+          <h3 style="color:#0f766e;">Dr. Priyanka Jadhao</h3>
+          <p>Consultant Physiotherapist</p>
+          <p><strong>B.P.Th, M.P.Th (Ortho)</strong></p>
+        </div>
+      </div>
+      <div class="invoice-divider" style="border-color:#0f766e;"></div>
+      
+      <div class="invoice-title">
+        <h2 style="color:#1e293b; font-size:16pt; margin:10px 0;">CLINICAL SESSION SUMMARY</h2>
+      </div>
+
+      <!-- Session Info -->
+      <div class="session-section">
+        <h4>Session Information</h4>
+        <div class="session-data-grid">
+          <div><span class="label">Patient Name:</span> <span class="value" id="print-ss-patient"></span></div>
+          <div><span class="label">Session No:</span> <span class="value" id="print-ss-number"></span></div>
+          <div><span class="label">Date:</span> <span class="value" id="print-ss-date"></span></div>
+          <div><span class="label">Time & Duration:</span> <span class="value" id="print-ss-time-dur"></span></div>
+        </div>
+      </div>
+
+      <!-- Clinical Findings -->
+      <div class="session-section">
+        <h4>Clinical Status</h4>
+        <div class="session-data-grid" style="margin-bottom:15px;">
+          <div>
+            <span class="label">Pain Score (Before):</span> 
+            <span class="value" id="print-ss-pain-before"></span>
+          </div>
+          <div>
+            <span class="label">Pain Score (After):</span> 
+            <span class="value" id="print-ss-pain-after"></span>
+          </div>
+        </div>
+        <div class="label">Symptoms Present:</div>
+        <div class="session-notes-box" id="print-ss-symptoms"></div>
+        <div class="label">Observation Notes:</div>
+        <div class="session-notes-box" id="print-ss-observations"></div>
+      </div>
+
+      <!-- Treatment Given -->
+      <div class="session-section">
+        <h4>Treatment Administered</h4>
+        <div class="label" style="margin-bottom:5px;">Electrotherapy Modalities:</div>
+        <table class="modality-table">
+          <thead>
+            <tr><th>Modality</th><th>Duration</th><th>Intensity</th><th>Notes</th></tr>
+          </thead>
+          <tbody id="print-ss-modalities-body">
+            <!-- Dynamic -->
+          </tbody>
+        </table>
+        
+        <div class="label" style="margin-top:15px;">Manual Therapy Notes:</div>
+        <div class="session-notes-box" id="print-ss-manual-therapy"></div>
+      </div>
+
+      <!-- Follow Up -->
+      <div class="session-section">
+        <h4>Plan & Recommendations</h4>
+        <div class="label">Precautions & Advice:</div>
+        <div class="session-notes-box" id="print-ss-precautions"></div>
+        <div class="session-data-grid" style="margin-top:10px;">
+          <div><span class="label">Recommended Frequency:</span> <span class="value" id="print-ss-frequency"></span></div>
+          <div><span class="label">Next Visit Date:</span> <span class="value" id="print-ss-next-visit"></span></div>
+        </div>
+      </div>
+
+      <!-- Footer Signatures -->
+      <div class="invoice-footer" style="margin-top:60px;">
+        <div class="payment-details" style="background:transparent !important; border:none; padding:0; width:auto;">
+          <p style="color:#64748b; font-size:9pt;"><em>This document is generated for patient records.</em></p>
+        </div>
+        <div class="signature-box">
+          <p><strong>For SIDDHITVA PHYSIOTHERAPY CLINIC</strong></p>
+          <div class="signature-img" style="border-bottom: none; display: flex; align-items: center; justify-content: center;">
+            <img src="Dr. Sign.jpeg" alt="Signature" style="max-height: 60px;">
+          </div>
+          <p><strong>Authorized Signatory</strong></p>
+        </div>
+      </div>
+      
+    </div>
+  </div>
+
+  <!-- Scripts -->
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="supabase-config.js"></script>
+  <script src="auth-guard.js"></script>
+  <script src="admin-dashboard.js"></script>
+  <script src="notifications.js"></script>
+</body>
+</html>
